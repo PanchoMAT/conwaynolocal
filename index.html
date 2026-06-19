@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego de la Vida de Conway</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">Autómata celular</p>
+      <h1>Juego de la Vida de Conway</h1>
+      <p class="subtitle">Haz clic o arrastra sobre el tablero para crear una configuración inicial.</p>
+    </header>
+
+    <section class="controls">
+      <button id="playPause">Iniciar</button>
+      <button id="step">Un paso</button>
+      <button id="clear">Limpiar</button>
+      <button id="random">Aleatorio</button>
+
+      <label>Velocidad
+        <input id="speed" type="range" min="50" max="1000" step="50" value="250">
+      </label>
+
+      <label>Tamaño de celda
+        <input id="cellSize" type="range" min="8" max="24" value="14">
+      </label>
+    </section>
+
+    <section class="stats">
+      <span>Generación: <strong id="generation">0</strong></span>
+      <span>Células vivas: <strong id="population">0</strong></span>
+    </section>
+
+    <section class="board-wrap">
+      <canvas id="lifeCanvas"></canvas>
+    </section>
+
+    <section class="rules">
+      <h2>Reglas</h2>
+      <div class="rule-grid">
+        <article><b>1</b><p>Una célula viva con menos de dos vecinas vivas muere.</p></article>
+        <article><b>2</b><p>Una célula viva con dos o tres vecinas vivas sobrevive.</p></article>
+        <article><b>3</b><p>Una célula viva con más de tres vecinas vivas muere.</p></article>
+        <article><b>4</b><p>Una célula muerta con exactamente tres vecinas vivas nace.</p></article>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

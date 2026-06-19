@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+:root{--bg:#f5f7fb;--panel:#fff;--text:#1f2937;--muted:#667085;--primary:#1e3a5f;--soft:#eaf2fa;--gold:#d4af37;--border:#d9e1ea;--grid:#d8dee7}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at top left,#eef4fb 0,transparent 34rem),var(--bg)}
+.app{width:min(1180px,calc(100% - 2rem));margin:auto;padding:2rem 0 3rem}
+.eyebrow{margin:0 0 .35rem;color:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+h1{margin:0;color:var(--primary);font-size:clamp(2rem,5vw,3.5rem);line-height:1.05}
+.subtitle{color:var(--muted);font-size:1.05rem}
+.controls,.stats,.board-wrap,.rules{background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 35px rgba(30,58,95,.08)}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;padding:1rem}
+button{border:0;border-radius:10px;padding:.72rem 1rem;font:inherit;font-weight:700;cursor:pointer;background:var(--soft);color:var(--primary)}
+button:first-child{background:var(--primary);color:#fff}
+label{display:flex;gap:.55rem;align-items:center;color:var(--muted);font-size:.92rem}
+input[type=range]{accent-color:var(--primary)}
+.stats{display:flex;gap:1.4rem;margin:.9rem 0;padding:.8rem 1rem;color:var(--muted)}
+.stats strong{color:var(--primary)}
+.board-wrap{overflow:hidden;padding:.6rem}
+canvas{display:block;width:100%;height:620px;background:#fff;border-radius:12px;cursor:crosshair;touch-action:none}
+.rules{margin-top:1rem;padding:1.2rem}
+.rules h2{margin:0 0 1rem;color:var(--primary)}
+.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.rule-grid article{display:flex;gap:.8rem;padding:.9rem;border-radius:12px;background:var(--soft)}
+.rule-grid p{margin:0;line-height:1.45}
+.rule-grid b{display:grid;place-items:center;flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--primary);color:#fff}
+@media(max-width:760px){.app{width:min(100% - 1rem,1180px);padding-top:.5rem}canvas{height:500px}.rule-grid{grid-template-columns:1fr}.controls{align-items:stretch}label{width:100%;justify-content:space-between}}
